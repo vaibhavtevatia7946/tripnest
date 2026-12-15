@@ -66,6 +66,7 @@ function selectDestination(name){
   const place=destinations.find(item=>item.name===name);
   if(!place)return;
   $("#to").value=place.name;
+  $("#to").setCustomValidity("");
   updateRouteSwapState();
   $("#search").scrollIntoView({behavior:"smooth",block:"start"});
   $("#to").focus({preventScroll:true});
