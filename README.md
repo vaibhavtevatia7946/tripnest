@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✦ TripNests ✦ 
+# ✦ TripNest ✦ 
 ### `~/ travel-booking-interface`
 
 *A responsive, zero-dependency multi-modal travel concept built on pure web fundamentals.*
