@@ -57,8 +57,11 @@
             <button class="transport-tab" type="button" data-mode="Bus" aria-pressed="false"><span aria-hidden="true">▣</span> Buses</button>
           </div>
           <div class="search-fields">
-            <label class="field"><span>From</span><input id="from" name="from" value="Delhi" list="places-list" autocomplete="off" required></label>
-            <label class="field"><span>To</span><input id="to" name="to" placeholder="Select destination" list="places-list" autocomplete="off" required></label>
+            <div class="route-fields">
+              <label class="field"><span>From</span><input id="from" name="from" value="Delhi" list="places-list" autocomplete="off" required></label>
+              <button class="swap-route" id="swap-route" type="button" aria-label="Swap departure and destination" title="Swap departure and destination" disabled>⇄</button>
+              <label class="field"><span>To</span><input id="to" name="to" placeholder="Select destination" list="places-list" autocomplete="off" required></label>
+            </div>
             <label class="field"><span>Depart</span><input id="date" name="date" type="date" required></label>
             <label class="field field-small"><span>Passengers</span><input id="pax" name="pax" type="number" min="1" max="9" value="1" inputmode="numeric" required></label>
             <button class="button button-primary search-button" type="submit"><span>Search</span><span aria-hidden="true">⌕</span></button>

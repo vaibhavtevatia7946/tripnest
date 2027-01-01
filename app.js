@@ -66,6 +66,8 @@ function selectDestination(name){
   const place=destinations.find(item=>item.name===name);
   if(!place)return;
   $("#to").value=place.name;
+  $("#to").setCustomValidity("");
+  updateRouteSwapState();
   $("#search").scrollIntoView({behavior:"smooth",block:"start"});
   $("#to").focus({preventScroll:true});
 }
@@ -113,6 +115,22 @@ $("#date").min=today;
 const defaultDate=new Date();
 defaultDate.setDate(defaultDate.getDate()+7);
 $("#date").value=localDate(defaultDate);
+const fromField=$("#from");
+const toField=$("#to");
+const swapRouteButton=$("#swap-route");
+function updateRouteSwapState(){swapRouteButton.disabled=!fromField.value.trim()||!toField.value.trim()}
+[fromField,toField].forEach(field=>field.addEventListener("input",updateRouteSwapState));
+swapRouteButton.addEventListener("click",()=>{
+  if(swapRouteButton.disabled)return;
+  const currentFrom=fromField.value;
+  fromField.value=toField.value;
+  toField.value=currentFrom;
+  fromField.setCustomValidity("");
+  toField.setCustomValidity("");
+  updateRouteSwapState();
+  fromField.focus();
+});
+updateRouteSwapState();
 function escapeForDisplay(value){return escapeHTML(value.trim())}
 function renderResults(from,to,date,count){
   const selected=transport[state.mode];
